@@ -1,0 +1,22 @@
+# docker-compose.yml —— 双容器：web（后端）+ nginx（对外）
+services:
+  web:
+    build: .
+    image: recipe-web:v1
+    container_name: recipe-web
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads       # 图片持久化
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: recipe-nginx
+    ports:
+      - "8091:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+    restart: unless-stopped

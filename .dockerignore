@@ -1,0 +1,5 @@
+data/
+frontend/node_modules/
+uploads/
+*.pyc
+__pycache__/
